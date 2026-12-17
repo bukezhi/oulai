@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="384" viewBox="0 0 480 384">
+  <filter id="wash" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".058 .107" numOctaves="4" stitchTiles="stitch" seed="12"/>
+    <feColorMatrix values=".15 .105 0 0 .604  .07 .04 0 0 .883  .07 .02 0 0 .906  0 0 0 0 1"/>
+  </filter>
+  <rect width="480" height="384" fill="#b8edf3" filter="url(#wash)"/>
+</svg>

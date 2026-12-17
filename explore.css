@@ -1,0 +1,362 @@
+/* Keep the drawing at viewport resolution. Stroke weights remain stable when zooming. */
+.mountain #viewport {
+  background: #e1ebd6;
+}
+.mountain #viewport:before,
+.mountain #viewport:after,
+.mountain #sea > img.art-olle {
+  display: none;
+}
+.mountain #sea > img.art-halla {
+  display: block;
+}
+.mountain #sea > .art-edge {
+  display: none;
+}
+.mountain #sea {
+  background: #e1ebd6;
+  --sz: clamp(37px, 3.2vw, 52px);
+}
+.mountain #paths path,
+.mountain #paths ellipse {
+  vector-effect: non-scaling-stroke;
+}
+.mountain #paths .under {
+  stroke: white;
+  stroke-width: 10;
+  opacity: 0.97;
+}
+.mountain #paths .thread {
+  stroke: var(--trail-color);
+  stroke-width: 5.6;
+  stroke-dasharray: none;
+}
+.mountain #paths .hit {
+  stroke-width: 22;
+}
+.mountain #paths ellipse {
+  stroke: var(--trail-color);
+  stroke-width: 3;
+  fill: white;
+  cursor: pointer;
+  pointer-events: all;
+}
+.mountain #paths g.lit .under {
+  stroke-width: 15;
+}
+.mountain #paths g.lit .thread {
+  stroke-width: 8;
+}
+.mountain #paths g[data-state='partial'] .thread {
+  stroke: #1471c0;
+  stroke-dasharray: 10 6;
+}
+.mountain #paths g[data-state='done'] .thread {
+  stroke: #008461;
+}
+.mountain .pin[data-state=''] span {
+  background: var(--trail-color);
+}
+.mountain .pin.lit span {
+  scale: 1.13;
+}
+.mountain .pin strong {
+  pointer-events: auto;
+  border: 1px solid #fffd;
+  font-size: clamp(14px, 1.2vw, 19px);
+  padding: 6px 12px;
+  box-shadow: 0 2px 9px #28463435;
+  color: #173935;
+}
+.mountain .pin.lit strong {
+  color: white;
+  background: var(--trail-color);
+}
+.mountain .peak {
+  font-size: clamp(14px, 1.05vw, 18px);
+  pointer-events: none;
+  background: #153f40;
+}
+.mountain .peak0 {
+  margin-left: -30px;
+  margin-top: -31px;
+}
+.mountain .peak1 {
+  margin-top: 31px;
+}
+.mountain #legend .trail {
+  border: none;
+  border-radius: 5px;
+  height: 4px;
+  background: linear-gradient(90deg, #b44218 33%, #324d94 33% 66%, #825290 66%);
+}
+.mountain #legend .partial {
+  border-top-style: dashed;
+}
+.mountain #heading {
+  top: 4%;
+  padding: 15px 19px;
+}
+.mountain #summary {
+  bottom: 3.5%;
+}
+.mountain .pin[data-route='H7'] strong {
+  top: calc(100% + 5px);
+  bottom: auto;
+  left: 100%;
+}
+.mountain .pin[data-route='H2'] strong {
+  top: 14%;
+  bottom: auto;
+  left: 110%;
+}
+.mountain .pin[data-route='H6'] strong {
+  bottom: auto;
+  top: 20%;
+  right: 110%;
+}
+.mountain .pin[data-route='H3'] strong {
+  bottom: auto;
+  top: 16%;
+  right: 110%;
+}
+.mountain .pin[data-route='H1'] strong {
+  top: calc(100% + 5px);
+}
+.mountain .pin[data-state='partial'] span {
+  background: #1471c0;
+}
+.mountain .pin[data-state='done'] span {
+  background: #008461;
+}
+.mountain .pin.highlight span {
+  background: #e6601a;
+}
+#languages {
+  width: 166px;
+}
+@media (max-width: 1100px) {
+  #layers .categories button {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+  .mountain #heading .script {
+    display: none;
+  }
+  .mountain #heading h1 {
+    font-size: 19px;
+  }
+  .mountain #heading .facts {
+    font-size: 12px;
+  }
+  .mountain .pin strong {
+    font-size: 13px;
+  }
+}
+@media (max-width: 740px) {
+  #layers .categories button {
+    font-size: 12px;
+    padding: 7px 11px;
+  }
+  .mountain #viewport {
+    background: linear-gradient(#e4ebdb, #d8e9d9 25%, #e5efd8);
+  }
+  .mountain #sea {
+    background: transparent;
+  }
+  .mountain #sea > .art-edge {
+    display: block;
+    background: linear-gradient(to bottom, #e4ebdb 0%, transparent 13%, transparent 86%, #e5efd8 100%);
+  }
+  .mountain #paths .thread {
+    stroke-width: 3.4px;
+  }
+  .mountain #paths .under {
+    stroke-width: 6.5px;
+  }
+  .mountain #paths g.lit .under {
+    stroke-width: 9px;
+  }
+  .mountain #paths g.lit .thread {
+    stroke-width: 5px;
+  }
+  .mountain #paths ellipse {
+    stroke-width: 2px;
+  }
+  .mountain .pin strong,
+  .mountain .peak {
+    font-size: 11px;
+    padding: 4px 6px;
+  }
+  .mountain .pin[data-route='H3'] strong {
+    top: 107%;
+    right: auto;
+  }
+  .mountain .pin[data-route='H6'] strong,
+  .mountain .pin[data-route='H7'] strong,
+  .mountain .pin[data-route='H2'] strong {
+    top: auto;
+    bottom: 106%;
+    margin-left: 0;
+    left: auto;
+    right: auto;
+  }
+  .mountain .peak0 {
+    margin-left: -4%;
+    margin-top: -24px;
+  }
+  .mountain .peak1 {
+    margin-top: 20px;
+  }
+  .mountain .pin strong {
+    white-space: normal;
+    min-width: max-content;
+  }
+  .mountain #heading {
+    padding: 0;
+    top: 4%;
+    background: none;
+    left: 5%;
+  }
+  .mountain #heading h1 {
+    font-size: 21px;
+  }
+  .mountain #heading .script {
+    display: flex;
+  }
+  .mountain #heading .script svg {
+    display: none;
+  }
+  .mountain #legend {
+    background: #fffdf6e0;
+  }
+  #summary .line strong:lang(ms) {
+    font-size: 13px;
+  }
+  #legend:lang(ms) {
+    gap: 6px;
+    font-size: 10px;
+  }
+  #legend:lang(ms) i {
+    width: 10px;
+  }
+}
+@media (max-width: 740px) and (max-height: 750px) {
+  .mountain #heading .script {
+    display: none;
+  }
+}
+@media (max-height: 535px) and (orientation: landscape) {
+  #layers .categories button {
+    padding: 3px 7px;
+    font-size: 11px;
+  }
+  .mountain #heading {
+    padding: 6px;
+    top: 2%;
+  }
+  .mountain #heading .script,
+  .mountain #heading .facts {
+    display: none;
+  }
+  .mountain .pin strong,
+  .mountain .peak {
+    font-size: 10px;
+  }
+  .mountain .pin[data-route='H6'] strong,
+  .mountain .pin[data-route='H3'] strong {
+    top: auto;
+    bottom: 106%;
+    right: auto;
+  }
+}
+
+@media (min-width: 741px) {
+  .mountain .peak1 {
+    margin-left: -49px;
+  }
+  .mountain .pin[data-route='H7'] strong {
+    top: -6px;
+    left: calc(100% + 6px);
+  }
+  .mountain .pin[data-route='H6']:is(:lang(en), :lang(ms)) strong {
+    left: 105%;
+    right: auto;
+  }
+}
+@media (max-width: 740px) and (orientation: portrait) {
+  .mountain .peak1 {
+    margin-left: -6%;
+  }
+  .mountain .peak1:is(:lang(en), :lang(ms)) {
+    margin-left: -8%;
+    max-width: 103px;
+    text-align: center;
+    white-space: normal;
+    font-size: 10px;
+  }
+  .mountain .peak0:is(:lang(en), :lang(ms)) {
+    max-width: 120px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.16;
+  }
+  .mountain .pin[data-route='H6']:is(:lang(en), :lang(ms)) strong {
+    bottom: auto;
+    right: 110%;
+    top: 112%;
+    right: auto;
+  }
+  .mountain .pin[data-route='H7'] strong {
+    margin-left: -4px;
+  }
+}
+@media (max-height: 650px) and (max-width: 740px) and (orientation: portrait) {
+  .mountain #heading {
+    top: 2%;
+  }
+  #layers button {
+    padding: 6px 9px;
+    font-size: 11px;
+  }
+  #layers svg {
+    display: none;
+  }
+}
+#summary .primary:lang(ms) {
+  letter-spacing: 0;
+}
+:lang(ms) h1 {
+  font-family: Georgia, serif;
+}
+.p3:lang(ms) {
+  width: 94px;
+  white-space: normal;
+  text-align: center;
+}
+@media (min-width: 1051px) and (max-width: 1200px) {
+  .right:lang(ms) [data-act='language'] span {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  #layers .categories button {
+    font-size: 11px;
+    padding: 6px 8px;
+  }
+  #layers .categories svg {
+    display: none;
+  }
+  #controls button {
+    width: 31px;
+    height: 32px;
+  }
+  #legend:lang(ms) {
+    font-size: 9px;
+  }
+}
+@media (max-width: 370px) {
+  .right:lang(ms) [data-act='language'] span {
+    display: none;
+  }
+}

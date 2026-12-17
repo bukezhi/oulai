@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "Oulai · 济州偶来小路与汉拿山地图",
+  "short_name": "Oulai",
+  "description": "济州偶来小路 27 条路线与汉拿山 7 条步道手绘水彩地图，支持离线浏览与 GPS 定位打卡。",
+  "lang": "zh-CN",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fffdf6",
+  "theme_color": "#fffdf6",
+  "categories": ["travel", "navigation", "lifestyle"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

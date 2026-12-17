@@ -1,0 +1,15 @@
+node_modules/
+dist/
+tools/
+*.zip
+preview/
+.cloudflare/
+.env
+.env.*
+!.env.example
+.oulai/
+*.db
+*.sqlite
+*.sqlite3
+.DS_Store
+Thumbs.db

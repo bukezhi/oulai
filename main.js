@@ -1028,7 +1028,10 @@ function panel() {
   else if (page === 'detail') detail(el)
   else if (page === 'article' && currentArticle) {
     const a = currentArticle
-    el.innerHTML = `<div class="news-article"><div class="news-meta"><span class="news-tag ${a.type}">${t(a.type === 'notice' ? 'newsNotice' : 'newsArticle')}</span><span>${a.date}</span></div><h3>${a.title[lang]}</h3>${a.body[lang].map((p) => (p.startsWith('## ') ? `<h4>${p.slice(3)}</h4>` : `<p>${p}</p>`)).join('')}${portable ? '' : `<div class="links"><a href="${seoUrl('/news/' + a.slug + '/')}">${t('fullGuide')}</a> <a href="${seoUrl('/news/')}">${t('newsAll')}</a></div>`}</div>`
+    const extBlock = a.externalRef
+      ? `<p class="sub" style="padding:12px 14px;border-radius:12px;background:#edf6f1;margin:0 0 14px"><strong>${a.externalRef.note[lang]}</strong> <a href="${a.externalRef.url}" target="_blank" rel="nofollow noopener noreferrer">${a.externalRef.label[lang]} ${icon(ArrowUpRight, 14)}</a></p>`
+      : ''
+    el.innerHTML = `<div class="news-article"><div class="news-meta"><span class="news-tag ${a.type}">${t(a.type === 'notice' ? 'newsNotice' : 'newsArticle')}</span><span>${a.date}</span></div><h3>${a.title[lang]}</h3>${extBlock}${a.body[lang].map((p) => (p.startsWith('## ') ? `<h4>${p.slice(3)}</h4>` : `<p>${p}</p>`)).join('')}${portable ? '' : `<div class="links"><a href="${seoUrl('/news/' + a.slug + '/')}">${t('fullGuide')}</a> <a href="${seoUrl('/news/')}">${t('newsAll')}</a></div>`}</div>`
   } else if (page === 'about') {
     const latestNews = `<section class="news-block"><h3>${t('news')}</h3><div class="news-list">${articles
       .slice(0, 3)

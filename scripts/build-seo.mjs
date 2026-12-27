@@ -1095,7 +1095,11 @@ ${articles.map((a) => articleCard(a, i)).join('\n')}
           </div>
         </section>
         <div class="prose">
-${a.body[i].map((para) => (para.startsWith('## ') ? `          <h2>${esc(para.slice(3))}</h2>` : `          <p>${esc(para)}</p>`)).join('\n')}
+${
+  a.externalRef
+    ? `          <div class="notice info" style="margin:0 0 20px"><strong>${esc(a.externalRef.note[i])}</strong> <a href="${esc(a.externalRef.url)}" target="_blank" rel="nofollow noopener noreferrer">${esc(a.externalRef.label[i])} ↗</a></div>\n`
+    : ''
+}${a.body[i].map((para) => (para.startsWith('## ') ? `          <h2>${esc(para.slice(3))}</h2>` : `          <p>${esc(para)}</p>`)).join('\n')}
         </div>
 ${
   relRoutes.length

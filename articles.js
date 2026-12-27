@@ -8,6 +8,23 @@ export const articles = [
     date: '2026-12-27',
     cover: '/hallasan.webp',
     related: ['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'H7'],
+    externalRef: {
+      url: 'https://visithalla.jeju.go.kr/main/main.do',
+      note: [
+        '官方探访预约入口（外部网站）：',
+        'Official reservation portal (external site):',
+        '공식 탐방 예약 바로가기(외부 사이트):',
+        '公式探訪予約ページ（外部サイト）：',
+        'Portal tempahan rasmi (laman luar):',
+      ],
+      label: [
+        '汉拿山国立公园探访预约系统（visithalla.jeju.go.kr）',
+        'Hallasan National Park Reservation System (visithalla.jeju.go.kr)',
+        '한라산국립공원 탐방예약시스템 (visithalla.jeju.go.kr)',
+        '漢拏山国立公園 探訪予約システム（visithalla.jeju.go.kr）',
+        'Sistem Tempahan Taman Negara Hallasan (visithalla.jeju.go.kr)',
+      ],
+    },
     title: [
       '汉拿山登顶预约全攻略：城板岳、观音寺放号时间、QR 码核验、管制时间与免预约步道',
       'Hallasan Summit Reservation Guide: Booking Schedule, QR Check, Cut-Off Times & Permit-Free Trails',

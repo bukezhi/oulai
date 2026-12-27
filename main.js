@@ -160,8 +160,8 @@ const icon = (shape, size = 20) => {
 }
 const button = (action, shape, title, size = 20) =>
   `<button data-act="${action}" aria-label="${t(title)}" title="${t(title)}">${icon(shape, size)}</button>`
-const link = (url, name) =>
-  `<a target="_blank" rel="noopener noreferrer" href="${url}">${name} ${icon(ArrowUpRight, 15)}</a>`
+const localLink = (url, name) =>
+  `<a href="${url}">${name}</a>`
 const box = (x, y) => `left:${x / 15.36}%;top:${y / 10.24}%`
 const levels = ['all', 'easy', 'medium', 'hard']
 const state = (id) => {
@@ -974,7 +974,7 @@ function checkinPanel(el) {
           <div class="checkin-meta"><span>${stopTitle(r, item.i)}</span></div>
           <div class="nearby-card-actions">
             <button type="button" data-view-route="${r.id}">${icon(MapIcon, 15)} ${t('viewRoute')}</button>
-            <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=${p.join(',')}">${icon(ArrowUpRight, 15)} ${t('navigate')}</a>
+            <button type="button" data-copy="${p.map((q) => q.toFixed(5)).join(', ')}">${icon(MapPin, 15)} ${t('navigate')}</button>
           </div>
         </div>`
       })
@@ -1042,7 +1042,7 @@ function panel() {
       .join('')}</div></section>`
     el.innerHTML =
       legal() +
-      `<div class="banner"></div><h3>${t('title')}</h3><p>${t('intro')}</p>${latestNews}<h3>${t('how')}</h3><p>${t('math')}</p><p>${t('range')}</p><p>${t('local')}</p><p>${t('note')}</p>${portable ? '' : `<div class="links"><a href="${seoUrl('/guide/')}">${t('fullGuide')}</a> <a href="${seoUrl('/hallasan/')}">${t('hTitle')}</a> <a href="${seoUrl('/news/')}">${t('news')}</a></div>`}<p class="sub">${t('contact')}: <a href="mailto:macy@dotmail.com">macy@dotmail.com</a> · © ${link('https://www.openstreetmap.org/copyright', 'OpenStreetMap contributors')} · ${link('/landmarks.json', 'Olle · ODbL 1.0')} ${link('/mountain-stops.json', 'Hallasan · ODbL 1.0')}</p>`
+      `<div class="banner"></div><h3>${t('title')}</h3><p>${t('intro')}</p>${latestNews}<h3>${t('how')}</h3><p>${t('math')}</p><p>${t('range')}</p><p>${t('local')}</p><p>${t('note')}</p>${portable ? '' : `<div class="links"><a href="${seoUrl('/guide/')}">${t('fullGuide')}</a> <a href="${seoUrl('/hallasan/')}">${t('hTitle')}</a> <a href="${seoUrl('/news/')}">${t('news')}</a></div>`}<p class="sub">${t('contact')}: <a href="mailto:macy@dotmail.com">macy@dotmail.com</a> · © OpenStreetMap contributors · ${localLink('/landmarks.json', 'Olle · ODbL 1.0')} ${localLink('/mountain-stops.json', 'Hallasan · ODbL 1.0')}</p>`
   } else {
     const visits = category()
       .filter((r) => count(log[r.id]))
@@ -1083,7 +1083,7 @@ function results() {
       .join('') || `<p>${t('nothing')}</p>`
 }
 function parkInfo() {
-  return `<p class="sub">${t('mountainGuide')} ${link('https://visithalla.jeju.go.kr/main/main.do', t('park'))}</p>`
+  return `<p class="sub">${t('mountainGuide')} <button type="button" class="inline-article" data-article="hallasan-reservation-guide">${t('park')} →</button></p>`
 }
 function togglePoint(i) {
   const row = log[current.id]
@@ -1101,13 +1101,14 @@ function detail(el) {
  ${variant ? `<div class="tabs">${['A', 'B'].map((letter) => `<button aria-pressed="${r.id.endsWith(letter)}" data-variant="${r.id.slice(0, -1) + letter}">${letter}</button>`).join('')}</div>` : ''}
  <div class="details">${icon(Route, 16)} ${r.km} km ${icon(Clock, 16)} ${duration(r)} ${icon(Mountain, 16)} ${t(levels[r.level])}</div>
  <p>${r.text[lang]}</p>${mountain ? parkInfo() : ''}
- <div class="links"><button data-act="focus">${icon(MapIcon, 16)}${t('maphere')}</button>${portable ? '' : `<a href="${seoUrl((r.minutes ? '/hallasan/' : '/olle/') + r.id.toLowerCase() + '/')}">${t('fullGuide')}</a>`}${link(r.url || 'https://www.jejuolle.org/' + (lang === 2 ? 'trail' : 'trail_en') + '#/road/' + r.key, t('official'))}</div>
+ <div class="links"><button data-act="focus">${icon(MapIcon, 16)}${t('maphere')}</button>${portable ? '' : `<a href="${seoUrl((r.minutes ? '/hallasan/' : '/olle/') + r.id.toLowerCase() + '/')}">${t('fullGuide')}</a>`}</div>
  <hr><h3>${t('check')} <b>${percentOf(row)}%</b></h3>
  <p class="sub">${t('rule')}</p>
  ${r.points
    .map((p, i) => {
      const stamp = marked(row, i)
-     return `<div class="point ${stamp ? 'marked' : ''}"><button data-point="${i}" ${editable(row, i) ? '' : 'disabled'} aria-pressed="${!!stamp}">${icon(stamp ? CircleCheck : [MapPin, Mountain, Flag][i], 18)}<span>${t(['start', 'mid', 'end'][i])}${i === 1 ? ' · ' + r.mid[lang] + ' (' + t('optional') + ')' : i === 2 && r.finish ? ' · ' + r.finish[lang] : ''}${stamp ? '<small>' + date(stamp) + '</small>' : ''}</span></button>${link('https://www.google.com/maps/search/?api=1&query=' + p.join(','), p.map((q) => q.toFixed(4)).join(', '))}</div>`
+     const coord = p.map((q) => q.toFixed(4)).join(', ')
+     return `<div class="point ${stamp ? 'marked' : ''}"><button data-point="${i}" ${editable(row, i) ? '' : 'disabled'} aria-pressed="${!!stamp}">${icon(stamp ? CircleCheck : [MapPin, Mountain, Flag][i], 18)}<span>${t(['start', 'mid', 'end'][i])}${i === 1 ? ' · ' + r.mid[lang] + ' (' + t('optional') + ')' : i === 2 && r.finish ? ' · ' + r.finish[lang] : ''}${stamp ? '<small>' + date(stamp) + '</small>' : ''}</span></button><button type="button" class="coord-copy" data-copy="${coord}" title="${t('navigate')}">${coord}</button></div>`
    })
    .join('')}
  <p class="sub">${t('range')} ${t('note')}</p>${gpsButton(true)}
@@ -1496,6 +1497,18 @@ document.addEventListener('click', (e) => {
       }
       checkinState = null
       openPage('detail', r.id)
+    }
+    return
+  }
+  if (d.copy) {
+    const text = d.copy
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(text).then(
+        () => message(`${t('copiedCoord')} · ${text}`),
+        () => message(text),
+      )
+    } else {
+      message(text)
     }
     return
   }

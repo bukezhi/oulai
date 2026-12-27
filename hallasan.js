@@ -104,7 +104,6 @@ export const hikes = data.map(([ref, km, minutes, level, name, mid, end, points,
   finish: end.split('|'),
   points,
   text: text.split('|'),
-  url: 'https://visithalla.jeju.go.kr/contents/contents.do?id=' + ref,
 }))
 export const mountainLines = {
   H1: [

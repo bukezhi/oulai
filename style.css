@@ -941,9 +941,30 @@ a:hover {
   font-size: 14px;
   padding: 9px 0;
 }
-.point a {
+.point a,
+.point .coord-copy {
   font-size: 12px;
-  font-weight: 400;
+  font-weight: 500;
+  color: #04796d;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #edf5ef;
+  white-space: nowrap;
+}
+.point .coord-copy:hover {
+  background: #dff0e6;
+}
+.inline-article {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #04796d;
+  font-size: inherit;
+  font-weight: 700;
+  padding: 0;
+}
+.inline-article:hover {
+  text-decoration: underline;
 }
 .marked {
   color: #008461;

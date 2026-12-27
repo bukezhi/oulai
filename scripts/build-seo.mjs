@@ -468,7 +468,7 @@ ${bodyHtml}
           </div>
         </div>
         <p style="margin:12px 0 0">${esc(t('termsBody'))}</p>
-        <p style="margin:6px 0 0">© 2026 Oulai (oulai.com) · Data: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a> (ODbL 1.0) · <a href="/landmarks.json">Olle JSON</a> · <a href="/mountain-stops.json">Hallasan JSON</a></p>
+        <p style="margin:6px 0 0">© 2026 Oulai (oulai.com) · Data: OpenStreetMap contributors (ODbL 1.0) · <a href="/landmarks.json">Olle JSON</a> · <a href="/mountain-stops.json">Hallasan JSON</a></p>
       </div>
     </footer>
   </body>
@@ -675,7 +675,7 @@ ${olleRoutes.map((r) => routeCard(r, i)).join('\n')}
       </section>
       <section class="section">
         <h2>${esc(SEO.allHallaHeading[i])}</h2>
-        <div class="notice">${esc(t('mountainGuide'))} <a href="https://visithalla.jeju.go.kr/main/main.do" target="_blank" rel="noopener noreferrer">${esc(t('park'))} ↗</a></div>
+        <div class="notice">${esc(t('mountainGuide'))} <a href="${langUrl(i, '/news/hallasan-reservation-guide/')}">${esc(t('park'))} →</a></div>
         <div class="grid">
 ${hallaRoutes.map((r) => routeCard(r, i)).join('\n')}
         </div>
@@ -765,11 +765,11 @@ function buildHallasanHubs() {
           <p class="lead">${esc(SEO.hallaDesc[i])}</p>
           <div class="actions">
             <a class="btn btn-primary" href="${langUrl(i, '/')}?layer=halla">${esc(SEO.openMap[i])} (${esc(t('halla'))})</a>
-            <a class="btn btn-line" href="https://visithalla.jeju.go.kr/main/main.do" target="_blank" rel="noopener noreferrer">${esc(t('park'))} ↗</a>
+            <a class="btn btn-line" href="${langUrl(i, '/news/hallasan-reservation-guide/')}">${esc(t('park'))} →</a>
           </div>
         </div>
       </section>
-      <div class="notice">${esc(t('mountainGuide'))}</div>
+      <div class="notice">${esc(t('mountainGuide'))} <a href="${langUrl(i, '/news/hallasan-reservation-guide/')}">${esc(t('park'))} →</a></div>
       <section class="section">
         <h2>${esc(SEO.allHallaHeading[i])}</h2>
         <div class="grid">
@@ -829,8 +829,6 @@ function buildTrailPages() {
           r.kind === 'hallasan'
             ? `${langUrl(i, '/')}?layer=halla&route=${encodeURIComponent(r.id)}`
             : `${langUrl(i, '/')}?route=${encodeURIComponent(r.id)}`
-        const officialUrl =
-          r.url || `https://www.jejuolle.org/${i === 2 ? 'trail' : 'trail_en'}#/road/${r.key}`
         const isSummit = r.id === 'H1' || r.id === 'H2'
 
         const stopNames = [
@@ -886,7 +884,7 @@ function buildTrailPages() {
           <p class="lead">${esc(r.text[i])}</p>
           <div class="actions">
             <a class="btn btn-orange" href="${mapOpenHref}">${esc(SEO.openRouteMap[i])}</a>
-            <a class="btn btn-line" href="${officialUrl}" target="_blank" rel="noopener noreferrer">${esc(t('official'))} ↗</a>
+            ${r.kind === 'hallasan' ? `<a class="btn btn-line" href="${langUrl(i, '/news/hallasan-reservation-guide/')}">${esc(t('park'))} →</a>` : ''}
             ${sibling ? `<a class="btn btn-line" href="${langUrl(i, `/olle/${sibling.slug}/`)}">${esc(SEO.otherVariant[i])}: ${esc(sibling.id)}</a>` : ''}
           </div>
         </div>
@@ -897,20 +895,18 @@ function buildTrailPages() {
         <div class="stat"><dt>${esc(SEO.diffLabel[i])}</dt><dd>${esc(lvl)}</dd></div>
         <div class="stat"><dt>${esc(t('mid'))}</dt><dd>${esc(r.mid[i])}</dd></div>
       </dl>
-      ${r.kind === 'hallasan' ? `<div class="notice">${esc(t('mountainGuide'))} <a href="https://visithalla.jeju.go.kr/main/main.do" target="_blank" rel="noopener noreferrer">${esc(t('park'))} ↗</a></div>` : ''}
+      ${r.kind === 'hallasan' ? `<div class="notice">${esc(t('mountainGuide'))} <a href="${langUrl(i, '/news/hallasan-reservation-guide/')}">${esc(t('park'))} →</a></div>` : ''}
       <section class="section">
         <h2>${esc(SEO.stopsHeading[i])}</h2>
         <ol class="stops">
 ${r.points
   .map(([lat, lon], pIdx) => {
     const coord = `${lat.toFixed(4)}, ${lon.toFixed(4)}`
-    const gmaps = `https://www.google.com/maps/search/?api=1&query=${lat},${lon}`
     const rad = pIdx === 1 ? '1500 m' : '1000 m'
     return `          <li class="stop">
             <span class="tag">${esc(t(['start', 'mid', 'end'][pIdx]))} · ${rad}</span>
             <strong>${esc(stopNames[pIdx])}</strong>
-            <code>${coord}</code><br />
-            <a href="${gmaps}" target="_blank" rel="noopener noreferrer">${esc(SEO.viewOnGmaps[i])} ↗</a>
+            <code>${coord}</code>
           </li>`
   })
   .join('\n')}
@@ -1199,7 +1195,7 @@ function buildCrawlFiles() {
     ),
     '',
     '## Hallasan Hiking Trails (7 Trails, H1–H7)',
-    '- Only H1 Seongpanak and H2 Gwaneumsa reach the Baengnokdam crater rim and require advance official reservations (https://visithalla.jeju.go.kr/main/main.do).',
+    '- Only H1 Seongpanak and H2 Gwaneumsa reach the Baengnokdam crater rim and require advance reservations. See the reservation guide: https://oulai.com/news/hallasan-reservation-guide/ | https://oulai.com/en/news/hallasan-reservation-guide/',
     ...hallaRoutes.map(
       (r) =>
         `- ${r.id}: ${r.name[0]} / ${r.name[1]} / ${r.name[2]} (${r.km} km, ~${r.minutes} min one-way, finish: ${r.finish[0]} / ${r.finish[1]}) — ${absUrl(0, `/hallasan/${r.slug}/`)} | ${absUrl(1, `/hallasan/${r.slug}/`)}`,
